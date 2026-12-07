@@ -24,6 +24,8 @@ interface
 var
   VideoSeg : word;
 
+procedure RefreshScreenDims;
+
 
 implementation
 
@@ -85,6 +87,11 @@ begin
   end;
   global_dos_free(LSel);
   BIOSGetScreenMode:=OK;
+end;
+
+procedure RefreshScreenDims;
+begin
+  BIOSGetScreenMode(ScreenWidth,ScreenHeight,ScreenColor);
 end;
 
 procedure SysInitVideo;
@@ -295,6 +302,7 @@ begin
       ScreenWidth:=SysVMD[I].Col;
       ScreenHeight:=SysVMD[I].Row;
       ScreenColor:=SysVMD[I].Color;
+      RefreshScreenDims;
       DoCustomMouse(false);
     end;
 end;
