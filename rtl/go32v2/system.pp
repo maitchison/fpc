@@ -667,6 +667,7 @@ Begin
 { Setup heap }
   InitHeap;
   SysInitExceptions;
+  fpc_cpucodeinit;
   initunicodestringmanager;
 { Setup stdin, stdout and stderr }
   SysInitStdIO;

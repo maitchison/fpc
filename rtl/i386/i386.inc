@@ -2830,6 +2830,8 @@ procedure fpc_cpucodeinit;
             movl %ecx,_ecx_cpuid1
         end ['ebx'];
         has_mmx_support:=(_edx_cpuid1 and $800000)<>0;
+{$ifndef GO32V2}
+        { GO32V2 cannot recover from the illegal-instruction SSE probe. }
         if ((_edx_cpuid1 and $2000000)<>0) then
           begin
             os_supports_sse:=true;
@@ -2847,6 +2849,7 @@ procedure fpc_cpucodeinit;
             sse_check:=false;
             has_sse_support:=os_supports_sse;
           end;
+{$endif}
         if has_sse_support then
           begin
             has_sse2_support:=((_edx_cpuid1 and $4000000)<>0);
