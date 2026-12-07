@@ -2578,6 +2578,12 @@ var
 
         Result:=continueloadppu;
 
+{$ifdef SHORT_ON_FILE_HANDLES}
+        if from_module.is_unit and
+            assigned(tppumodule(from_module).ppufile) then
+          tppumodule(from_module).ppufile.tempopen;
+{$endif SHORT_ON_FILE_HANDLES}
+
         set_current_module(old_module);
       end;
 
