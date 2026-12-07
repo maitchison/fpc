@@ -472,7 +472,10 @@ function SetVESAMode(const VideoMode: TVideoMode): Boolean;
                     DoCustomMouse(false)
                   else
 {$endif TESTGRAPHIC}
-                    DoCustomMouse(true);
+                    begin
+                      Video.RefreshScreenDims;
+                      DoCustomMouse(true);
+                    end;
                end;
            end;
          if res then
