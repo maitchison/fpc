@@ -2420,6 +2420,7 @@ unit cgx86;
 {$endif}
       var
         tmpref  : treference;
+        ins : taicpu;
       begin
         tmpref:=ref;
         make_simple_ref(list,tmpref);
@@ -2446,11 +2447,10 @@ unit cgx86;
               { Use ecx to load the value, that allows better coalescing }
               getcpuregister(list,REGCX);
               a_load_reg_reg(list,reg_cgsize(reg),REGCX_Size,reg,REGCX);
-              { Deallocate right before the instruction - it will be corrected
-                later by the register allocator (not correcting it will cause
-                it to be deallocated one instruction too late) }
-              ungetcpuregister(list,REGCX);
-              list.concat(taicpu.op_reg_ref(TOpCG2AsmOp[op],tcgsize2opsize[size],NR_CL,tmpref));
+              { Keep the count live while reloading spilled address registers. }
+              ins:=taicpu.op_reg_ref(TOpCG2AsmOp[op],tcgsize2opsize[size],NR_CL,tmpref);
+              list.concat(tai_regalloc.dealloc(REGCX,ins));
+              list.concat(ins);
             end;
           OP_IMUL:
             begin
